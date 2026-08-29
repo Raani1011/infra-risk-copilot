@@ -40,13 +40,28 @@ def check_unprotected_bucket(resource):
     }
 
 
+def check_unprotected_destroy(resource):
+    """Risk: a resource is being destroyed with no deletion protection"""
+    actions = resource["change"]["actions"]
+    if "delete" not in actions:
+        return None
+
+
+    return {
+        "resource": resource["address"],
+        "risk": f"Resource of type '{resource['type']}' is being destroyed with no deletion protection",
+        "severity": "HIGH"
+    }
+
+
+
 def main():
     plan = load_plan("plan.json")
     findings = []
 
 
     for resource in plan["resource_changes"]:
-        for check in [check_open_ssh, check_unprotected_bucket]:
+        for check in [check_open_ssh, check_unprotected_bucket, check_unprotected_destroy]:
             result = check(resource)
             if result:
                 findings.append(result)

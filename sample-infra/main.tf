@@ -22,3 +22,6 @@ resource "aws_security_group" "app_sg" {
 resource "aws_s3_bucket" "data_bucket" {
   bucket = "infra-risk-copilot-demo-data"
 }
+
+
+
