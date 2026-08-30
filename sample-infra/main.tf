@@ -25,3 +25,11 @@ resource "aws_s3_bucket" "data_bucket" {
 
 
 
+
+
+# Test resource for live PR demo
+
+
+resource "aws_s3_bucket" "test_pr_bucket" {
+  bucket = "infra-risk-copilot-pr-test-bucket"
+}
