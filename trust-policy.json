@@ -12,7 +12,7 @@
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
         },
         "StringLike": {
-          "token.actions.githubusercontent.com:sub": "repo:Raani1011/infra-risk-copilot:*"
+          "token.actions.githubusercontent.com:sub": "repo:Raani1011@*/infra-risk-copilot@*:*"
         }
       }
     }
